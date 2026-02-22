@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLYWINGS — Logbook</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">FLYWINGS</div>
+        <nav>
+          <button class="nav-item active">Logbook</button>
+          <button class="nav-item">Analytics</button>
+          <button class="nav-item">Licences</button>
+          <button class="nav-item">Maps</button>
+          <button class="nav-item">Settings</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <h1>Flights</h1>
+          <div class="topbar-actions">
+            <input id="search" type="search" placeholder="Search route, aircraft, registration" />
+            <select id="sort">
+              <option value="date_desc">Newest</option>
+              <option value="date_asc">Oldest</option>
+              <option value="total_desc">Longest</option>
+            </select>
+            <button id="open-form" type="button">+ Add</button>
+          </div>
+        </header>
+
+        <section class="stats-ribbon" id="stats"></section>
+
+        <section class="actions-row">
+          <button id="seed-demo" type="button">Import demo</button>
+          <button id="export-json" type="button">Export</button>
+          <button id="clear-all" type="button" class="danger">Clear all</button>
+        </section>
+
+        <section>
+          <h2>February 2026</h2>
+          <div id="flight-rows" class="flight-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="entry-dialog">
+      <form id="flight-form" method="dialog" class="entry-form">
+        <h3>Add EASA Flight Entry</h3>
+        <div class="grid">
+          <label>Date<input name="date" type="date" required /></label>
+          <label>Aircraft Type<input name="aircraftType" type="text" placeholder="A320" required /></label>
+          <label>Registration<input name="registration" type="text" placeholder="OE-ABC" required /></label>
+          <label>Route<input name="route" type="text" placeholder="EDDM-EVRA" required /></label>
+          <label>SE<input name="singleEngine" type="number" min="0" step="0.1" value="0" required /></label>
+          <label>ME<input name="multiEngine" type="number" min="0" step="0.1" value="0" required /></label>
+          <label>PIC<input name="pic" type="number" min="0" step="0.1" value="0" required /></label>
+          <label>CoP<input name="copilot" type="number" min="0" step="0.1" value="0" required /></label>
+          <label>Dual<input name="dual" type="number" min="0" step="0.1" value="0" required /></label>
+          <label>FI<input name="instructor" type="number" min="0" step="0.1" value="0" required /></label>
+          <label>Night<input name="night" type="number" min="0" step="0.1" value="0" required /></label>
+          <label>IFR<input name="ifr" type="number" min="0" step="0.1" value="0" required /></label>
+          <label>Day LDG<input name="dayLandings" type="number" min="0" step="1" value="0" required /></label>
+          <label>Night LDG<input name="nightLandings" type="number" min="0" step="1" value="0" required /></label>
+        </div>
+        <label>Remarks<textarea name="notes" rows="2" placeholder="DUTY, ILS CAT I, XC..."></textarea></label>
+        <div class="dialog-actions">
+          <button value="cancel" type="button" id="close-form">Cancel</button>
+          <button value="default" type="submit">Save entry</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
